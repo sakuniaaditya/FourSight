@@ -1,0 +1,33 @@
+{
+  "name": "handover-vault",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered institutional memory and leadership transition platform for college societies.",
+  "license": "MIT",
+  "workspaces": [
+    "backend",
+    "frontend",
+    "infrastructure"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "seed": "npm run seed -w backend",
+    "test": "npm run test -w backend && npm run test:e2e",
+    "test:backend": "npm run test -w backend",
+    "test:e2e": "vitest run --config tests/vitest.config.mjs",
+    "lint": "npm run lint -w backend && npm run lint -w frontend",
+    "build": "npm run build -w frontend",
+    "synth": "npm run synth -w infrastructure",
+    "deploy": "node scripts/deploy.mjs",
+    "verify": "npm run lint && npm test && npm run build"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.0",
+    "vitest": "^3.2.4"
+  }
+}

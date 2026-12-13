@@ -1,0 +1,18 @@
+export class AppError extends Error {
+  constructor(status, code, message, details) {
+    super(message);
+    this.status = status;
+    this.code = code;
+    this.details = details;
+  }
+}
+
+export const badRequest = (message, details) => new AppError(400, 'BAD_REQUEST', message, details);
+export const unauthorized = (message = 'Authentication required') => new AppError(401, 'UNAUTHORIZED', message);
+export const forbidden = (message = 'You do not have permission to perform this action') =>
+  new AppError(403, 'FORBIDDEN', message);
+// 404 is also used for cross-tenant access so resource existence is never leaked.
+export const notFound = (what = 'Resource') => new AppError(404, 'NOT_FOUND', `${what} not found`);
+export const conflict = (message) => new AppError(409, 'CONFLICT', message);
+export const payloadTooLarge = (message) => new AppError(413, 'PAYLOAD_TOO_LARGE', message);
+export const unsupported = (message) => new AppError(415, 'UNSUPPORTED_MEDIA_TYPE', message);
