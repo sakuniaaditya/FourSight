@@ -2,7 +2,7 @@
   "app": "node bin/app.js",
   "context": {
     "stage": "dev",
-    "bedrockModelId": "anthropic.claude-3-5-haiku-20241022-v1:0",
+    "bedrockModelId": "us.amazon.nova-lite-v1:0",
     "enableKnowledgeBase": false,
     "allowedOrigins": "http://localhost:5173"
   }

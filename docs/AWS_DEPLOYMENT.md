@@ -21,7 +21,7 @@
 1. An AWS account. Credentials in your shell (`aws configure` or SSO) need permission to create the resources above. CloudFormation admin rights are simplest.
 2. Node 20 or later. Bootstrap CDK once per account and region: `cd infrastructure && npx cdk bootstrap`.
 3. **Bedrock model access.** This is a manual step in the console: Bedrock → Model access. Enable:
-   - the generation model (default `anthropic.claude-3-5-haiku-20241022-v1:0`, configurable with `-c bedrockModelId=…`). Some regions require an inference-profile ID such as `us.anthropic…`.
+   - the generation model (default `us.amazon.nova-lite-v1:0`, Amazon Nova Lite via the US cross-region inference profile; no use-case form needed). Pick another with `npm run deploy -- --model <id>`, e.g. `us.anthropic.claude-haiku-4-5-20251001-v1:0` (Anthropic models need a one-time use-case form in the Bedrock console).
    - **Amazon Titan Text Embeddings V2**, if you enable the Knowledge Base.
 4. Make sure your region supports Bedrock Knowledge Bases with **S3 Vectors** (for example `us-east-1` or `us-west-2`). If it doesn't, deploy without `--kb`, or create a KB manually with another vector store (see below).
 

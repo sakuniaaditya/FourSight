@@ -26,7 +26,7 @@ const schema = z.object({
   COGNITO_USER_POOL_ID: z.string().optional(),
   COGNITO_CLIENT_ID: z.string().optional(),
   APP_SECRET_ARN: z.string().optional(),
-  BEDROCK_MODEL_ID: z.string().default('anthropic.claude-3-5-haiku-20241022-v1:0'),
+  BEDROCK_MODEL_ID: z.string().default('us.amazon.nova-lite-v1:0'),
   BEDROCK_KNOWLEDGE_BASE_ID: z.string().optional(),
   BEDROCK_DATA_SOURCE_ID: z.string().optional(),
   AI_PROVIDER: z.enum(['local', 'bedrock', '']).optional(),

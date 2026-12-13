@@ -5,7 +5,7 @@ const { Template, Match } = require('aws-cdk-lib/assertions');
 const { HandoverVaultStack } = require('../lib/handover-vault-stack');
 
 function synth(context = {}) {
-  const app = new cdk.App({ context: { allowedOrigins: 'http://localhost:5173', bedrockModelId: 'anthropic.claude-3-5-haiku-20241022-v1:0', ...context } });
+  const app = new cdk.App({ context: { allowedOrigins: 'http://localhost:5173', bedrockModelId: 'us.amazon.nova-lite-v1:0', ...context } });
   const stack = new HandoverVaultStack(app, 'Test', { stage: 'test', env: { account: '111111111111', region: 'us-east-1' } });
   return Template.fromStack(stack);
 }
