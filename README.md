@@ -234,6 +234,16 @@ npm run lint && npm run build
 
 ---
 
+## 🆓 Free live demo (Render)
+
+A zero-cost hosted demo that needs no AWS account and no credit card. One web service serves both the API and the frontend, in local mode, with the fictional demo data and the built-in extractive AI.
+
+1. Sign in at [render.com](https://render.com) with GitHub.
+2. Choose **New → Blueprint** and select this repository. Render reads [render.yaml](render.yaml).
+3. Click **Apply** and wait about 5 minutes. Your URL is `https://handover-vault-xxxx.onrender.com`.
+
+On the free plan, data resets on each restart (the demo re-seeds itself), and the service sleeps after 15 idle minutes; the next visit takes about a minute to wake it.
+
 ## ☁️ Deploying to AWS
 
 ```bash

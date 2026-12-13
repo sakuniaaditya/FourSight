@@ -1,3 +1,5 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -63,6 +65,13 @@ export function createApp() {
   tenant.use('/analytics', analyticsRoutes);
   tenant.use('/', orgRoutes);
   app.use('/api/orgs/:orgId', authenticate, requireOrgMember, tenant);
+
+  // Optional: serve the built SPA from the same origin (single free web service, no CORS needed).
+  if (config.SERVE_FRONTEND) {
+    const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend/dist');
+    app.use(express.static(dist, { index: false, maxAge: '1h' }));
+    app.get(/^(?!\/api(\/|$)).*/, (_req, res) => res.sendFile(path.join(dist, 'index.html')));
+  }
 
   app.use(notFoundHandler);
   app.use(errorHandler);

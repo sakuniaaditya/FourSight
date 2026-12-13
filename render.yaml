@@ -1,0 +1,26 @@
+# Render Blueprint: one free web service that serves the API and the built frontend.
+# Local mode: in-memory demo data (re-seeded on every start) and the built-in extractive AI.
+# No AWS resources and no AWS cost. Free instances sleep after ~15 min idle; first request wakes them (~1 min).
+services:
+  - type: web
+    name: handover-vault
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev -w backend -w frontend && npm run build -w frontend
+    startCommand: node backend/src/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_MODE
+        value: local
+      - key: SERVE_FRONTEND
+        value: "true"
+      - key: SEED_ON_START
+        value: "true"
+      - key: LOCAL_PERSIST
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true

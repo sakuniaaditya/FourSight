@@ -18,6 +18,7 @@ const schema = z.object({
   JWT_EXPIRES_IN: z.string().default('8h'),
   SEED_ON_START: bool(true),
   LOCAL_PERSIST: bool(true),
+  SERVE_FRONTEND: bool(false), // serve frontend/dist from this server (single-service hosting, e.g. Render)
   MAX_UPLOAD_MB: z.coerce.number().positive().max(50).default(10),
   AWS_REGION: z.string().default('us-east-1'),
   DYNAMODB_TABLE: z.string().default('HandoverVault'),
